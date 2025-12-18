@@ -1,42 +1,49 @@
-# WBD-style Analytics Engineering (Snowflake + dbt)
+# 🎬 Streaming Executive KPI Mart (dbt + Snowflake)
 
-This project mirrors an Analytics Engineer workflow:
-RAW tables in Snowflake → dbt staging models → daily executive KPI mart.
+![dbt](https://img.shields.io/badge/dbt-1.10.x-FF694B?logo=dbt&logoColor=white)
+![snowflake](https://img.shields.io/badge/Snowflake-Cloud-29B5E8?logo=snowflake&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-Snowflake-7F7F7F)
+![Status](https://img.shields.io/badge/Status-Working%20Pipeline-2EA44F)
 
-## Stack
-- Warehouse: Snowflake
-- Transformation: dbt (dbt-snowflake)
-- Outputs: staging views + executive KPI mart
+A **WBD-style Analytics Engineering** project: RAW tables in **Snowflake** ➜ dbt **staging models** ➜ a daily **Executive KPI mart** (subs, churn, watch time, spend, CAC-ish proxy).
 
-## Data Model Overview
-### Sources (Snowflake RAW)
-- `raw.marketing_spend_daily_raw` (identifier: `RAW_MARKETING`)
-- `raw.playback_events_raw` (identifier: `RAW_PLAYBACK`)
-- `raw.subscriptions_daily_raw` (identifier: `RAW_SUBSCRIPTIONS`)
+---
 
-### Staging (dbt models)
-- `stg_marketing_spend_daily`
-- `stg_playback_events`
-- `stg_subscriptions_daily`
+## 🧠 What this builds
 
-### Mart (dbt model)
-- `mart_exec_kpi_daily`
+### 🧾 Sources (Snowflake RAW)
+Logical source names are mapped to the actual RAW tables using `identifier:`:
+- `raw.playback_events_raw` → `RAW_PLAYBACK`
+- `raw.marketing_spend_daily_raw` → `RAW_MARKETING`
+- `raw.subscriptions_daily_raw` → `RAW_SUBSCRIPTIONS`
 
-## Executive KPI Mart
-`mart_exec_kpi_daily` is a daily rollup with:
-- `subs_active`: distinct active subscribers
-- `new_subs`: first-seen subscriber proxy
-- `churned_subs`: subscribers with churn_flag = 1
-- `churn_rate`: churned_subs / subs_active
-- `total_watch_minutes`: total minutes watched per day
-- `watching_users`: distinct users who watched
-- `marketing_spend_usd`: total marketing spend per day
-- `cac_proxy`: marketing_spend_usd / new_subs
-- `watch_minutes_per_active_sub`: total_watch_minutes / subs_active
-- `spend_per_active_sub`: marketing_spend_usd / subs_active
-- `billings_usd`: sum of bill_amount_usd
+### 🧱 Staging models (dbt)
+- ✅ `stg_playback_events`
+- ✅ `stg_marketing_spend_daily`
+- ✅ `stg_subscriptions_daily`
 
-## How to Run (local dbt Core)
+### 📊 Executive mart (dbt)
+- ⭐ `mart_exec_kpi_daily`
+
+---
+
+## 📈 Executive KPI Mart: `mart_exec_kpi_daily`
+
+Daily rollup KPIs:
+- 👥 **subs_active**: distinct active subscribers  
+- 🆕 **new_subs**: first-seen subscriber proxy  
+- 💔 **churned_subs** + **churn_rate**  
+- ⏱️ **total_watch_minutes**, **watching_users**, **playback_events**  
+- 💸 **marketing_spend_usd**  
+- 🎯 **cac_proxy** = marketing_spend_usd / new_subs  
+- 🧮 **watch_minutes_per_active_sub**  
+- 🧾 **spend_per_active_sub**  
+- 💰 **billings_usd**
+
+---
+
+## 🛠️ How to run (local dbt Core)
+
 From the project root:
 
 ```bash
