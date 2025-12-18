@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw
+    database: SNOWFLAKE_LEARNING_DB
+    schema: RAW
+    tables:
+      - name: playback_events_raw
+        identifier: RAW_PLAYBACK
+
+      - name: marketing_spend_daily_raw
+        identifier: RAW_MARKETING
+
+      - name: subscriptions_daily_raw
+        identifier: RAW_SUBSCRIPTIONS
+
+

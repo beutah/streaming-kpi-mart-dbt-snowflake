@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: mart_exec_kpi_daily
+    columns:
+      - name: kpi_date
+        tests: [not_null, unique]
