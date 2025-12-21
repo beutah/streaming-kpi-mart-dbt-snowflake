@@ -16,3 +16,8 @@ logs/
 __pycache__/
 *.pyc
 api/__pycache__/
+api/.env
+api/runs/
+__pycache__/
+*.pyc
+.venv/
