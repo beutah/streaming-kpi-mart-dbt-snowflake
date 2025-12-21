@@ -1,23 +1,18 @@
-
+#dbt
 target/
 dbt_packages/
 logs/
 
-# dbt artifacts
-target/
-dbt_packages/
-logs/
-target/
-dbt_packages/
-logs/
+# macos
 .DS_Store
-.DS_Store
-.DS_Store
+
+# python
+.venv/
 __pycache__/
 *.pyc
-api/__pycache__/
+
+# api secrets + artifacts
 api/.env
 api/runs/
-__pycache__/
-*.pyc
-.venv/
+# Great Expectations local artifacts
+great_expectations/uncommitted/
