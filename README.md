@@ -47,6 +47,31 @@ Daily rollup KPIs:
 
 ## 🛠️ How to run (local dbt Core)
 
+## ✅ Data Quality API (Great Expectations + FastAPI)
+
+### Proof (successful DQ run)
+![DQ run success](docs/screenshots/dq_run_success.png)
+
+### Proof (expectation pass rate)
+![DQ run stats](docs/screenshots/dq_run_stats.png)
+
+To make this KPI mart production-like, I added a lightweight **Data Quality service** that validates the dbt-built Snowflake mart view and stores a run report per execution.
+
+### What it validates (KPI Mart expectations)
+- `KPI_DATE` exists, is not null, and is unique (1 row/day)
+- Core KPI metrics are non-negative (subs, churn, watch minutes, spend, billings, per-sub KPIs)
+- `CHURN_RATE` is between 0 and 1
+- `CAC_PROXY` is non-negative when populated (often null when `NEW_SUBS = 0`)
+
+### API endpoints
+- `POST /dq/run` → triggers validation and returns `{ run_id, success }`
+- `GET /dq/runs/{run_id}` → fetches the stored JSON report for that run
+
+### Run locally
+Start the API:
+```bash
+uvicorn api.app:app --reload --port 8001
+
 From the project root:
 
 ```bash
