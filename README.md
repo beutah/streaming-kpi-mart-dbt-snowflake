@@ -49,6 +49,10 @@ Daily rollup KPIs:
 
 ## ✅ Data Quality API (Great Expectations + FastAPI)
 
+### FastAPI service bootstrap
+![FastAPI health endpoint](docs/screenshots/fastapi_health_endpoint.png)
+
+
 ### Proof (successful DQ run)
 ![DQ run success](docs/screenshots/dq_run_success.png)
 
