@@ -50,13 +50,16 @@ Daily rollup KPIs:
 ## ✅ Data Quality API (Great Expectations + FastAPI)
 
 ### FastAPI service bootstrap
+Created the FastAPI app and a `/health` endpoint to confirm the service is running.
 ![FastAPI health endpoint](docs/screenshots/fastapi_health_endpoint.png)
 
 
 ### Proof (successful DQ run)
+Triggered `POST /dq/run` to validate `MART_EXEC_KPI_DAILY` and received a `run_id` with a success status.
 ![DQ run success](docs/screenshots/dq_run_success.png)
 
 ### Proof (expectation pass rate)
+Validation summary: 13 expectations evaluated with a 100% pass rate.
 ![DQ run stats](docs/screenshots/dq_run_stats.png)
 
 To make this KPI mart production-like, I added a lightweight **Data Quality service** that validates the dbt-built Snowflake mart view and stores a run report per execution.
