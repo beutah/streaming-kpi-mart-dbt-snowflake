@@ -50,12 +50,12 @@ Daily rollup KPIs:
 ## ✅ Data Quality API (Great Expectations + FastAPI)
 
 ### FastAPI service bootstrap
-Created the FastAPI app and a `/health` endpoint to confirm the service is running.
+Created the FastAPI app and a `/health` endpoint to confirm service readiness.
 ![FastAPI health endpoint](docs/screenshots/fastapi_health_endpoint.png)
 
 
 ### Proof (successful DQ run)
-Triggered `POST /dq/run` to validate `MART_EXEC_KPI_DAILY` and received a `run_id` with a success status.
+Triggered POST /dq/run to validate MART_EXEC_KPI_DAILY and received a run_id for traceable results.
 ![DQ run success](docs/screenshots/dq_run_success.png)
 
 ### Proof (expectation pass rate)
